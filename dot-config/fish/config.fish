@@ -7,9 +7,17 @@ if test -n "$MANPATH"; set --global --export MANPATH (string replace --regex '^:
 if not set --query INFOPATH; set INFOPATH ''; end; set --global --export INFOPATH "/opt/homebrew/share/info" $INFOPATH;
 
 # additional paths
-set -gxp PATH ~/shared-bin
-set -gxp PATH ~/bin
-set -gxp PATH ~/.local/bin
+fish_add_path --global --move --path ~/.local/bin
+
+# Load optional machine-specific paths
+set -l xdg_config_home ~/.config
+if set -q XDG_CONFIG_HOME; and test -n "$XDG_CONFIG_HOME"
+    set xdg_config_home $XDG_CONFIG_HOME
+end
+set -l local_paths_fish "$xdg_config_home/dotfiles/config/local-dotfiles/fish/local-paths.fish"
+if test -f "$local_paths_fish"
+    source "$local_paths_fish"
+end
 
 # whatever this means
 set -gx LC_ALL en_US.UTF-8
