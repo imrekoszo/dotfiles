@@ -51,7 +51,6 @@
 
 [core]
   pager = delta --light
-  editor = zed --wait
   excludesfile = ~/.gitignore_global
 
 [tig]
