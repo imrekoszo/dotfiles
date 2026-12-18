@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+
+# Prints the root of the IntelliJ IDEA project that is open in a running IDEA
+# and contains the given path (default: cwd). Exits 1 when there is none.
+#
+# Usage: idea-project [path]
+#
+# Open projects are read from the newest IntelliJIdea*/options/recentProjects.xml,
+# which IDEA saves lazily, so recently opened/closed projects may be misdetected.
+
+set -u
+
+# -a: the IDE is an ancestor when run from its embedded terminal
+pgrep -aqf 'IntelliJ IDEA.app/Contents/MacOS/idea$' || exit 1
+
+path=${1:-.}
+[[ -d $path ]] || path=$(dirname -- "$path")
+path=$(cd -- "$path" 2>/dev/null && pwd -P) || exit 1
+
+# shellcheck disable=SC2012
+recent=$(ls -t "$HOME"/Library/Application\ Support/JetBrains/IntelliJIdea*/options/recentProjects.xml 2>/dev/null | head -1)
+[[ -n $recent ]] || exit 1
+
+best=
+while IFS= read -r project; do
+  project=$(cd -- "$project" 2>/dev/null && pwd -P) || continue
+  if [[ $path/ == "$project"/* && ${#project} -gt ${#best} ]]; then
+    best=$project
+  fi
+done < <(awk -v home="$HOME" '
+  match($0, /<entry key="[^"]*"/) { key = substr($0, RSTART + 12, RLENGTH - 13) }
+  /<RecentProjectMetaInfo / && /opened="true"/ { sub(/\$USER_HOME\$/, home, key); print key }
+' "$recent")
+
+[[ -n $best ]] || exit 1
+echo "$best"

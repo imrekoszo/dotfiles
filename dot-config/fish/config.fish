@@ -66,13 +66,22 @@ if type -q micro
     set -gx EDITOR micro
     abbr -a e micro
 end
+set -l visual_editor
 if type -q subl
-    set -gx VISUAL 'subl -w'
-    abbr -a e subl
+    set visual_editor subl
 end
 if type -q zed
-    set -gx VISUAL 'zed --wait'
-    abbr -a e zed
+    set visual_editor zed
+end
+if set -q visual_editor[1]
+    set -gx VISUAL "$visual_editor --wait"
+    abbr -a e $visual_editor
+    # prefer IntelliJ IDEA for files in its open projects
+    if type -q visual; and type -q idea
+        set -gx VISUAL_FALLBACK $visual_editor
+        set -gx VISUAL 'visual --wait'
+        abbr -a e visual
+    end
 end
 
 
@@ -113,11 +122,15 @@ abbr gmt 'idea-merge-patcher >/dev/null 2>&1; git mergetool --no-prompt'
 # seems to be causing ssl errors when pulling deps from public repos
 set -gx CLJ_JVM_OPTS -Djavax.net.ssl.trustStoreType=KeychainStore
 set -gx JAVA_TOOL_OPTIONS -Djavax.net.ssl.trustStoreType=KeychainStore
-
+set -gx BABASHKA_PRELOADS '(System/setProperty "javax.net.ssl.trustStore" (str (System/getenv "JAVA_HOME") "/lib/security/cacerts"))'
 # try - https://github.com/tobi/try
 #
 # mid-2026 there was a problem with this due to some ruby version mismatch,
 # if it ever comes out again, check the commit history on how it was solved
 #
 functions -q try; and functions -e try
-eval (try init ~/imre/sandbox/tries | string collect)
+eval (try init ~/dev/sandbox/tries | string collect)
+
+if set -q REX_BLOCK; and type -q rex
+    rex completion fish | source
+end

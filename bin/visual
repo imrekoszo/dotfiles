@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+
+# Opens paths in IntelliJ IDEA when the first one belongs to an open IDEA
+# project (see idea-project), otherwise in $VISUAL_FALLBACK (default: zed).
+# Flags are forwarded as-is, so only use ones both editors accept, e.g. --wait.
+#
+# Usage: visual [flags] [paths]
+
+set -u
+
+fallback() {
+  # shellcheck disable=SC2086 # word splitting is intended
+  exec ${VISUAL_FALLBACK:-zed} "$@"
+}
+
+target=
+for a in "$@"; do
+  [[ $a == -* ]] || { target=$a; break; }
+done
+[[ -n $target ]] || fallback "$@"
+
+project=$(idea-project "$target") || fallback "$@"
+
+# absolute paths, as the Toolbox launcher uses `open`, which does not keep the cwd;
+# directories become the project root, as idea opens any other one as a new project
+args=()
+for a in "$@"; do
+  if [[ $a == -* ]]; then
+    args+=("$a")
+  elif [[ -d $a ]]; then
+    args+=("$project")
+  else
+    dir=$(cd -- "$(dirname -- "$a")" 2>/dev/null && pwd -P) || fallback "$@"
+    args+=("$dir/$(basename -- "$a")")
+  fi
+done
+
+exec idea "${args[@]}"
