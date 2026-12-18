@@ -1,0 +1,195 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      // "shift shift": "file_finder::Toggle"
+    },
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      // "j k": "vim::NormalBefore"
+    },
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "cmd-k": "git_panel::FocusEditor"
+    }
+  },
+  {
+    "context": "GitBranchSelector || GitBranchSelector > Picker > Editor",
+    "unbind": {
+      "cmd-k": "branch_picker::ToggleFilterMenu"
+    }
+  },
+  {
+    "context": "KeymapEditor",
+    "unbind": {
+      "cmd-k": "keymap_editor::OpenCreateKeybindingModal"
+    }
+  },
+  {
+    "context": "GitBranchSelector || GitBranchSelector > Picker > Editor",
+    "unbind": {
+      "cmd-k": "branch_picker::ToggleFilterMenu"
+    }
+  },
+  {
+    "context": "GitBranchSelector || GitBranchSelector > Picker > Editor",
+    "unbind": {
+      "cmd-k": "branch_picker::ToggleFilterMenu"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "alt-cmd-k": "terminal::Clear"
+    }
+  },
+  {
+    "context": "Terminal",
+    "unbind": {
+      "cmd-k": "terminal::Clear"
+    }
+  },
+  {
+    "context": "RecentProjects || RecentProjects > Picker > Editor",
+    "unbind": {
+      "cmd-k": "recent_projects::ToggleActionsMenu"
+    }
+  },
+  {
+    "context": "GitBranchSelector || GitBranchSelector > Picker > Editor",
+    "unbind": {
+      "cmd-k": "branch_picker::ToggleFilterMenu"
+    }
+  },
+  {
+    "context": "GitBranchSelector || GitBranchSelector > Picker > Editor",
+    "unbind": {
+      "cmd-k": "branch_picker::ToggleFilterMenu"
+    }
+  },
+  {
+    "context": "TextFinder || TextFinder > Picker > Editor || TextFinder > Picker > menu",
+    "unbind": {
+      "cmd-k": "pane::SplitUp"
+    }
+  },
+  {
+    "context": "GitBranchSelector || GitBranchSelector > Picker > Editor",
+    "unbind": {
+      "cmd-k": "branch_picker::ToggleFilterMenu"
+    }
+  },
+  {
+    "context": "GitBranchSelector || GitBranchSelector > Picker > Editor",
+    "unbind": {
+      "cmd-k": "branch_picker::ToggleFilterMenu"
+    }
+  },
+  {
+    "context": "FileFinder || FileFinder > Picker > Editor || FileFinder > Picker > menu",
+    "unbind": {
+      "cmd-k": "pane::SplitUp"
+    }
+  },
+  {
+    "context": "FileFinder || FileFinder > Picker > Editor || FileFinder > Picker > menu",
+    "unbind": {
+      "cmd-k": "pane::SplitUp"
+    }
+  },
+  {
+    "context": "FileFinder || FileFinder > Picker > Editor || FileFinder > Picker > menu",
+    "unbind": {
+      "cmd-k": "pane::SplitUp"
+    }
+  },
+  {
+    "context": "Workspace || Editor",
+    "unbind": {
+      "cmd-shift-k": "git::Push"
+    }
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      "cmd-shift-k": "editor::DeleteLine"
+    }
+  },
+  {
+    "context": "GitBranchSelector || GitBranchSelector > Picker > Editor",
+    "unbind": {
+      "cmd-k": "branch_picker::ToggleFilterMenu"
+    }
+  },
+  {
+    "context": "FileFinder || FileFinder > Picker > Editor || FileFinder > Picker > menu",
+    "unbind": {
+      "cmd-k": "pane::SplitUp"
+    }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-k": "file_finder::Toggle"
+    }
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "cmd-p": "file_finder::Toggle"
+    }
+  },
+  {
+    "context": "GitBranchSelector || GitBranchSelector > Picker > Editor",
+    "unbind": {
+      "cmd-k": "branch_picker::ToggleFilterMenu"
+    }
+  },
+  {
+    "context": "GitBranchSelector || GitBranchSelector > Picker > Editor",
+    "unbind": {
+      "cmd-k": "branch_picker::ToggleFilterMenu"
+    }
+  },
+  {
+    "context": "GitBranchSelector || GitBranchSelector > Picker > Editor",
+    "unbind": {
+      "cmd-k": "branch_picker::ToggleFilterMenu"
+    }
+  },
+  {
+    "context": "FileFinder || FileFinder > Picker > Editor || FileFinder > Picker > menu",
+    "unbind": {
+      "cmd-k": "pane::SplitUp"
+    }
+  },
+  {
+    "context": "TextFinder || TextFinder > Picker > Editor || TextFinder > Picker > menu",
+    "unbind": {
+      "cmd-k": "pane::SplitUp"
+    }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-shift-k": "command_palette::Toggle"
+    }
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "cmd-shift-p": "command_palette::Toggle"
+    }
+  }
+]
