@@ -1,0 +1,59 @@
+{
+  "layer" : {
+    "bindings" : [
+      {
+        "action" : "com.superlogical.terminal.clear",
+        "keys" : [
+          "alt+cmd+k"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "client.quick_terminal.toggle",
+        "keys" : [
+          "shift+cmd+6"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "client.palette.toggle",
+        "keys" : [
+          "shift+cmd+k"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "pane.go_to",
+        "keys" : [
+          "cmd+k"
+        ],
+        "source" : "settings"
+      }
+    ],
+    "name" : "settings",
+    "removals" : [
+      {
+        "action" : "client.palette.toggle",
+        "keys" : [
+          "shift+cmd+p"
+        ]
+      },
+      {
+        "action" : "session.switch",
+        "keys" : [
+          "cmd+k"
+        ]
+      },
+      {
+        "action" : "pane.go_to",
+        "keys" : [
+          "cmd+p"
+        ]
+      }
+    ]
+  },
+  "migrations" : [
+    "bracket-characters"
+  ],
+  "version" : 1
+}

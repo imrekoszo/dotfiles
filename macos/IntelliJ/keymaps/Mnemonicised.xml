@@ -11,6 +11,12 @@
   <action id=":cursive.actions.paredit/backward-up">
     <keyboard-shortcut first-keystroke="shift meta left" />
   </action>
+  <action id=":cursive.actions.paredit/barf-backwards">
+    <keyboard-shortcut first-keystroke="ctrl meta i" />
+  </action>
+  <action id=":cursive.actions.paredit/barf-forwards">
+    <keyboard-shortcut first-keystroke="shift meta u" />
+  </action>
   <action id=":cursive.actions.paredit/cycle-collection-type">
     <keyboard-shortcut first-keystroke="ctrl c" second-keystroke="y" />
   </action>
@@ -23,8 +29,15 @@
   <action id=":cursive.actions.paredit/forward-up">
     <keyboard-shortcut first-keystroke="shift meta right" />
   </action>
+  <action id=":cursive.actions.paredit/join" />
   <action id=":cursive.actions.paredit/kill-sexp">
     <keyboard-shortcut first-keystroke="ctrl c" second-keystroke="shift k" />
+  </action>
+  <action id=":cursive.actions.paredit/slurp-backwards">
+    <keyboard-shortcut first-keystroke="ctrl meta u" />
+  </action>
+  <action id=":cursive.actions.paredit/slurp-forwards">
+    <keyboard-shortcut first-keystroke="shift meta i" />
   </action>
   <action id=":cursive.repl.actions/clear-repl">
     <keyboard-shortcut first-keystroke="ctrl r" second-keystroke="back_space" />
@@ -85,6 +98,7 @@
   <action id="ActivateBigDataToolWindowToolWindow">
     <keyboard-shortcut first-keystroke="shift ctrl meta b" />
   </action>
+  <action id="ActivateBookmarksToolWindow" />
   <action id="ActivateClojureDepsToolWindow">
     <keyboard-shortcut first-keystroke="meta l" second-keystroke="l" />
   </action>
@@ -125,13 +139,20 @@
   <action id="ActivateVersionControlToolWindow">
     <keyboard-shortcut first-keystroke="meta l" second-keystroke="g" />
   </action>
+  <action id="Activateair.threadsToolWindow">
+    <keyboard-shortcut first-keystroke="meta 2" />
+    <keyboard-shortcut first-keystroke="meta l" second-keystroke="a" />
+  </action>
+  <action id="Air.CodeNotes.CreateNote" />
   <action id="Annotate">
     <keyboard-shortcut first-keystroke="ctrl c" second-keystroke="a" />
   </action>
+  <action id="CallHierarchy" />
   <action id="ChangeView">
     <keyboard-shortcut first-keystroke="meta y" second-keystroke="v" />
   </action>
   <action id="ChangesView.GroupBy.Directory" />
+  <action id="ChangesView.Revert" />
   <action id="ChangesView.SetDefault" />
   <action id="ChangesView.UnshelveSilently" />
   <action id="CheckinProject">
@@ -300,6 +321,7 @@
     <keyboard-shortcut first-keystroke="ctrl c" second-keystroke="equals" />
   </action>
   <action id="ExpandRegionRecursively" />
+  <action id="ExternalSystem.ProjectRefreshAction" />
   <action id="FileStructurePopup">
     <keyboard-shortcut first-keystroke="ctrl c" second-keystroke="m" />
   </action>
@@ -309,7 +331,7 @@
   <action id="FindUsagesInFile" />
   <action id="Git.Commit.And.Push.Executor" />
   <action id="GotoAction">
-    <keyboard-shortcut first-keystroke="meta u" />
+    <keyboard-shortcut first-keystroke="shift meta k" />
   </action>
   <action id="GotoCustomRegion" />
   <action id="GotoDeclaration">
@@ -428,10 +450,10 @@
     <keyboard-shortcut first-keystroke="meta alt h" />
   </action>
   <action id="ResizeToolWindowRight">
-    <keyboard-shortcut first-keystroke="meta alt l" />
+    <keyboard-shortcut first-keystroke="ctrl alt l" />
   </action>
   <action id="ResizeToolWindowUp">
-    <keyboard-shortcut first-keystroke="meta alt k" />
+    <keyboard-shortcut first-keystroke="ctrl alt k" />
   </action>
   <action id="Run">
     <keyboard-shortcut first-keystroke="meta y" second-keystroke="y" />
@@ -444,7 +466,7 @@
     <keyboard-shortcut first-keystroke="shift ctrl alt add" />
   </action>
   <action id="SearchEverywhere">
-    <keyboard-shortcut first-keystroke="meta m" />
+    <keyboard-shortcut first-keystroke="meta k" />
   </action>
   <action id="SelectInProjectView">
     <keyboard-shortcut first-keystroke="ctrl c" second-keystroke="f" />
@@ -491,10 +513,10 @@
     <keyboard-shortcut first-keystroke="meta alt h" />
   </action>
   <action id="StretchSplitToRight">
-    <keyboard-shortcut first-keystroke="meta alt l" />
+    <keyboard-shortcut first-keystroke="ctrl alt l" />
   </action>
   <action id="StretchSplitToTop">
-    <keyboard-shortcut first-keystroke="meta alt k" />
+    <keyboard-shortcut first-keystroke="ctrl alt k" />
   </action>
   <action id="SurroundWith">
     <keyboard-shortcut first-keystroke="ctrl c" second-keystroke="w" />
@@ -513,6 +535,9 @@
   <action id="TW.MoveToGroup">
     <keyboard-shortcut first-keystroke="meta l" second-keystroke="meta l" />
   </action>
+  <action id="Terminal.ClearBuffer">
+    <keyboard-shortcut first-keystroke="meta alt k" />
+  </action>
   <action id="TodoViewGroupByShowPackages" />
   <action id="ToggleBookmark">
     <keyboard-shortcut first-keystroke="meta y" second-keystroke="b" />
@@ -521,14 +546,18 @@
     <keyboard-shortcut first-keystroke="meta y" second-keystroke="shift b" />
   </action>
   <action id="TypeHierarchy" />
+  <action id="UniversalFileChooser.FocusPath" />
   <action id="UsageGrouping.UsageType" />
   <action id="Vcs.Log.FocusTextFilter" />
   <action id="Vcs.Operations.Popup.Annotate">
     <keyboard-shortcut first-keystroke="ctrl c" second-keystroke="ctrl a" />
   </action>
+  <action id="Vcs.Push" />
+  <action id="Vcs.QuickListPopupAction" />
   <action id="Vcs.Show.Local.Changes">
     <keyboard-shortcut first-keystroke="meta l" second-keystroke="k" />
   </action>
+  <action id="Vcs.UpdateProject" />
   <action id="VcsShowCurrentChangeMarker">
     <keyboard-shortcut first-keystroke="ctrl c" second-keystroke="ctrl d" />
   </action>
