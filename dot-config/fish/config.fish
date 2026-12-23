@@ -22,6 +22,13 @@ end
 # whatever this means
 set -gx LC_ALL en_US.UTF-8
 
+# Use corporate CAs where needed
+set -gx AWS_CA_BUNDLE /private/etc/ssl/cert.pem
+set -gx CLJ_JVM_OPTS -Djavax.net.ssl.trustStoreType=KeychainStore
+set -gx JAVA_TOOL_OPTIONS -Djavax.net.ssl.trustStoreType=KeychainStore
+set -gx BABASHKA_PRELOADS '(System/setProperty "javax.net.ssl.trustStore" (str (System/getenv "JAVA_HOME") "/lib/security/cacerts"))'
+
+
 ##########################################
 # Interactive mode configurations follow #
 ##########################################
@@ -118,11 +125,6 @@ abbr ig grep -i
 abbr imp idea-merge-patcher
 abbr gmt 'idea-merge-patcher >/dev/null 2>&1; git mergetool --no-prompt'
 
-# clojure + custom certs for dep resolution under osx
-# seems to be causing ssl errors when pulling deps from public repos
-set -gx CLJ_JVM_OPTS -Djavax.net.ssl.trustStoreType=KeychainStore
-set -gx JAVA_TOOL_OPTIONS -Djavax.net.ssl.trustStoreType=KeychainStore
-set -gx BABASHKA_PRELOADS '(System/setProperty "javax.net.ssl.trustStore" (str (System/getenv "JAVA_HOME") "/lib/security/cacerts"))'
 # try - https://github.com/tobi/try
 #
 # mid-2026 there was a problem with this due to some ruby version mismatch,
