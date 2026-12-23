@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+#
+# Show what is selected in tig in a Rex floating pane, or in the current
+# terminal outside Rex. Called from the tig bindings in git/.gitconfig.
+#
+# Usage:
+#   git tig-overlay commit COMMIT [DIFF_OPTION...]
+#   git tig-overlay main status:STATUS commit:COMMIT [DIFF_OPTION...]
+#   git tig-overlay changes status:STATUS [DIFF_OPTION...]
+#
+# STATUS is tig's %(status) text. The status: and commit: prefixes keep the
+# arguments in place when tig expands a variable to nothing.
+
+usage() {
+  echo 'Usage: git tig-overlay commit|main|changes ARGS... [DIFF_OPTION...]' >&2
+  exit 2
+}
+
+fail() {
+  echo "$1"
+  read -r
+  exit 1
+}
+
+# Print the old path of a renamed or copied file, or nothing.
+old_path() {
+  local file=$1 state first second
+  shift
+  while IFS= read -r -d '' state && IFS= read -r -d '' first; do
+    case $state in
+      R*|C*)
+        IFS= read -r -d '' second || return
+        if [[ $second == "$file" ]]; then
+          printf '%s' "$first"
+          return
+        fi
+        ;;
+    esac
+  done < <(git --no-pager diff --no-ext-diff "$@" --name-status -z -C)
+}
+
+show_in_rex() {
+  local window payload
+  [[ -n $REX_BLOCK ]] || return
+  command -v rex >/dev/null && command -v jq >/dev/null || return
+  window=$(rex whoami --json | jq -er .window_id) || return
+
+  # Without this, delta exits at once on short diffs and closes the pane.
+  if [[ $1 == git ]]; then
+    shift
+    set -- git -c delta.paging=always "$@"
+  fi
+
+  payload=$(jq -nc --arg window "$window" --arg cwd "$PWD" '{
+    window_id: $window,
+    bounds: [0.1, 0.1, 0.8, 0.8],
+    focus: true,
+    layout: {block: {
+      flavor: "com.superlogical.terminal.shell",
+      options: {
+        cwd: $cwd,
+        env: {LESS: "-R -+F"},
+        command: $ARGS.positional
+      }
+    }}
+  }' --args -- "$@") || return
+  rex api call -s "$REX_BLOCK" session.new_layer "$payload" >/dev/null
+}
+
+show() {
+  show_in_rex "$@" && exit
+  exec "$@"
+}
+
+show_commit() {
+  local commit=$1
+  shift
+  show git show "$@" "$commit"
+}
+
+show_untracked() {
+  show bash -c 'git ls-files --others --exclude-standard | less -R -+F'
+}
+
+show_changes() {
+  local status=$1 file='' old
+  local cached=()
+  shift
+
+  case $status in
+    'Staged changes') cached=(--cached) ;;
+    'Staged changes to '*) cached=(--cached); file=${status#Staged changes to } ;;
+    'Unstaged changes') ;;
+    'Unstaged changes to '*) file=${status#Unstaged changes to } ;;
+    'Untracked file '*)
+      file=${status#Untracked file }
+      [[ -f $file ]] || fail 'No file to show.'
+      show less -- "$file"
+      ;;
+    *) fail 'No diff to show.' ;;
+  esac
+
+  set -- diff --patch-with-stat --textconv -C "${cached[@]}" "$@"
+  [[ -n $file ]] || show git "$@"
+
+  # Git only detects the rename when given both paths.
+  old=$(old_path "$file" "${cached[@]}")
+  show git --literal-pathspecs "$@" -- ${old:+"$old"} "$file"
+}
+
+show_main() {
+  local status=${1#status:} commit=${2#commit:}
+  shift 2
+  case $status in
+    'Staged changes'|'Unstaged changes') show_changes "$status" "$@" ;;
+    'Untracked file '*) show_untracked ;;
+    *) show_commit "$commit" "$@" ;;
+  esac
+}
+
+# Tig's file paths are relative to the top level.
+if top=$(git rev-parse --show-toplevel 2>/dev/null); then
+  cd "$top" || exit
+fi
+
+mode=$1
+shift
+case $mode in
+  commit) [[ $# -ge 1 ]] || usage; show_commit "$@" ;;
+  main) [[ $# -ge 2 ]] || usage; show_main "$@" ;;
+  changes) [[ $# -ge 1 ]] || usage; show_changes "${1#status:}" "${@:2}" ;;
+  *) usage ;;
+esac

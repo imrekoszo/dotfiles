@@ -48,6 +48,15 @@
   ignore-case = smart-case
   line-graphics = utf-8
 [tig "bind"]
+  generic = w :toggle wrap-lines
+  generic = <Ctrl-g> !>git tig-overlay commit %(commit) --ext-diff
+  generic = <Ctrl-b> !>git tig-overlay commit %(commit) --no-ext-diff
+  main = <Ctrl-g> !>git tig-overlay main status:%(status) commit:%(commit) --ext-diff
+  main = <Ctrl-b> !>git tig-overlay main status:%(status) commit:%(commit) --no-ext-diff
+  status = <Ctrl-g> !>git tig-overlay changes status:%(status) --ext-diff
+  status = <Ctrl-b> !>git tig-overlay changes status:%(status) --no-ext-diff
+  stage = <Ctrl-g> !>git tig-overlay changes status:%(status) --ext-diff
+  stage = <Ctrl-b> !>git tig-overlay changes status:%(status) --no-ext-diff
   status = C none
   status = C !git commit -v
   status = + !git commit -v --amend
