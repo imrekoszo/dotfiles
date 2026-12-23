@@ -8,21 +8,12 @@
   l = ! git lg -n25
   la = ! git l --all
   panic = !tar cvf ../git_panic.tar *
-  co = checkout
-  st = status
-  d = diff
   ignore = "!gi() { curl -L -s https://www.gitignore.io/api/$@ ;}; gi"
-  dt = difftool
-  dtd = difftool --dir-diff --tool=meld
   branch-track = for-each-ref --format '%(refname) %(upstream:track)' refs/heads
   short-peek = log -1 --date=iso '--format=%h %C(bold red)%s%Creset %cd%d'
 
 [push]
   default = simple
-
-#[pager]
-#  diff = diff-so-fancy | less --tabs=1,5 -RFX
-#  show = diff-so-fancy | less --tabs=1,5 -RFX
 
 [diff]
   guitool = idea
